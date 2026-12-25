@@ -1,13 +1,13 @@
 ---
 name: "agentearth-marketplace-research"
-description: "Use when the user asks AgentEarth (ae/AE) to compare products, prices, sales/price trends, or store profiles across Walmart, Shopee, Temu, eBay (incl. sold listings), AliExpress, Google Shopping, Home Depot, or AutoZone."
+description: "Use when the user asks AgentEarth (ae/AE) to search or compare products, prices, visual matches by photo, sales/price trends, or stores across Walmart, Shopify, Shopee, Temu, eBay, AliExpress, Google Shopping, Home Depot, or AutoZone."
 ---
 
 # agentearth-marketplace-research
 
-Use when the user asks AgentEarth (ae/AE) to compare products, prices, sales/price trends, or store profiles across Walmart, Shopee, Temu, eBay (incl. sold listings), AliExpress, Google Shopping, Home Depot, or AutoZone.
+Use when the user asks AgentEarth (ae/AE) to search or compare products, prices, visual matches by photo, sales/price trends, or stores across Walmart, Shopify, Shopee, Temu, eBay, AliExpress, Google Shopping, Home Depot, or AutoZone.
 
-Pin the storefront country, currency, pack size, and date window before ranking offers or trends. Keep cumulative totals separate from rolling 30-day sales, and note Shopee Top500 snapshots are partial catalogs.
+Pin the storefront country, currency, pack size, and date window before ranking offers or trends, and keep cumulative totals separate from rolling 30-day sales.
 
 Call the tools listed below from the connected `agentearth-plugin` MCP server.
 Use the tool names exposed by Hermes for that server.

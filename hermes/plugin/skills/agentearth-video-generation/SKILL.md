@@ -1,13 +1,13 @@
 ---
 name: "agentearth-video-generation"
-description: "Use when the user asks AgentEarth (ae/AE) to generate AI videos, animate still images, or extend clips using Veo, Seedance, Kling, PixVerse, Vidu, Wan, MiniMax, Muse, or Grok Imagine Video."
+description: "Use when the user asks AgentEarth (ae/AE) to generate, animate, or extend AI videos using Veo, Seedance, Kling, PixVerse, Vidu, Wan, HappyWan, MAGI-2, MiniMax, Muse, or Grok Imagine Video."
 ---
 
 # agentearth-video-generation
 
-Use when the user asks AgentEarth (ae/AE) to generate AI videos, animate still images, or extend clips using Veo, Seedance, Kling, PixVerse, Vidu, Wan, MiniMax, Muse, or Grok Imagine Video.
+Use when the user asks AgentEarth (ae/AE) to generate, animate, or extend AI videos using Veo, Seedance, Kling, PixVerse, Vidu, Wan, HappyWan, MAGI-2, MiniMax, Muse, or Grok Imagine Video.
 
-Specify subject motion, camera direction, duration, and aspect ratio, and check reference-image support before submitting. When a provider returns an async job, poll that job's status instead of submitting a duplicate.
+Specify subject motion, camera direction, duration, and aspect ratio, and check reference-image and first/last-frame compatibility before submitting. When a provider returns an async job, poll that job's status instead of submitting a duplicate.
 
 Call the tools listed below from the connected `agentearth-plugin` MCP server.
 Use the tool names exposed by Hermes for that server.

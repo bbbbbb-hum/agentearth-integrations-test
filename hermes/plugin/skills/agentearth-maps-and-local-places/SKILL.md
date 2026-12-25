@@ -1,13 +1,13 @@
 ---
 name: "agentearth-maps-and-local-places"
-description: "Use when the user asks AgentEarth (ae/AE) to find places and reviews on Google Maps, Yelp, or BBB, geocode addresses, or plan driving, cycling, and transit routes with Google Maps, Mapbox, or Amap."
+description: "Use when the user asks AgentEarth (ae/AE) to find local venues, reviews, or group-buy deals across Google Maps, Yelp, BBB, and Meituan, geocode addresses, or plan driving, cycling, and transit routes via Mapbox or Amap."
 ---
 
 # agentearth-maps-and-local-places
 
-Use when the user asks AgentEarth (ae/AE) to find places and reviews on Google Maps, Yelp, or BBB, geocode addresses, or plan driving, cycling, and transit routes with Google Maps, Mapbox, or Amap.
+Use when the user asks AgentEarth (ae/AE) to find local venues, reviews, or group-buy deals across Google Maps, Yelp, BBB, and Meituan, geocode addresses, or plan driving, cycling, and transit routes via Mapbox or Amap.
 
-Anchor place lookups to a city or coordinates and match exact addresses before attaching reviews. Preserve source distance/time units, note coordinate systems (e.g., GCJ-02 for Amap), and flag traffic assumptions.
+Anchor place lookups to a city or coordinates and match exact addresses before attaching reviews or Meituan deals. Preserve source distance/time units, note coordinate systems (e.g., GCJ-02 for Amap), and flag traffic assumptions.
 
 Call the tools listed below from the connected `agentearth-plugin` MCP server.
 Use the tool names exposed by Hermes for that server.

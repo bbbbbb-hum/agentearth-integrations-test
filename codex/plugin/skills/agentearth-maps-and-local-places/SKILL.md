@@ -1,13 +1,13 @@
 ---
 name: "agentearth-maps-and-local-places"
-description: "Find local businesses, geocode addresses, check reviews, and plan routes or travel-time matrices. Search places and ratings on Google Maps, Yelp, and BBB, convert addresses and coordinates with Mapbox and Amap, and compare driving, cycling, walking, or transit directions and multi-stop travel times."
+description: "Discover local businesses, compare store ratings and deals, geocode addresses, and plan multi-mode routes across Google Maps, Yelp, BBB, Meituan, Mapbox, and Amap. Retrieve venue details, opening hours, customer reviews, and Meituan group-buy deals or vouchers, convert coordinates, and calculate driving, cycling, walking, transit directions, and travel-time matrices."
 ---
 
 # agentearth-maps-and-local-places
 
-Find local businesses, geocode addresses, check reviews, and plan routes or travel-time matrices. Search places and ratings on Google Maps, Yelp, and BBB, convert addresses and coordinates with Mapbox and Amap, and compare driving, cycling, walking, or transit directions and multi-stop travel times.
+Discover local businesses, compare store ratings and deals, geocode addresses, and plan multi-mode routes across Google Maps, Yelp, BBB, Meituan, Mapbox, and Amap. Retrieve venue details, opening hours, customer reviews, and Meituan group-buy deals or vouchers, convert coordinates, and calculate driving, cycling, walking, transit directions, and travel-time matrices.
 
-Anchor place lookups to a city or coordinates and match exact addresses before attaching reviews. Preserve source distance/time units, note coordinate systems (e.g., GCJ-02 for Amap), and flag traffic assumptions.
+Anchor place lookups to a city or coordinates and match exact addresses before attaching reviews or Meituan deals. Preserve source distance/time units, note coordinate systems (e.g., GCJ-02 for Amap), and flag traffic assumptions.
 
 Use the tools exposed by Codex for the `agentearth` MCP server.
 Codex handles authentication. Do not send HTTP requests yourself.

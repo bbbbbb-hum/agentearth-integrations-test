@@ -1,13 +1,13 @@
 ---
 name: "agentearth-maps-and-local-places"
-description: "Find local places and reviews on Google Maps, Yelp, and BBB, geocode addresses via Mapbox/Amap, and plan driving, cycling, transit routes, or travel-time matrices."
+description: "Discover local venues, ratings, reviews, and Meituan group-buy deals across Google Maps, Yelp, BBB, Meituan, Mapbox, and Amap; geocode addresses and plan driving, cycling, walking, or transit routes."
 ---
 
 # agentearth-maps-and-local-places
 
-Find local places and reviews on Google Maps, Yelp, and BBB, geocode addresses via Mapbox/Amap, and plan driving, cycling, transit routes, or travel-time matrices.
+Discover local venues, ratings, reviews, and Meituan group-buy deals across Google Maps, Yelp, BBB, Meituan, Mapbox, and Amap; geocode addresses and plan driving, cycling, walking, or transit routes.
 
-Anchor place lookups to a city or coordinates and match exact addresses before attaching reviews. Preserve source distance/time units, note coordinate systems (e.g., GCJ-02 for Amap), and flag traffic assumptions.
+Anchor place lookups to a city or coordinates and match exact addresses before attaching reviews or Meituan deals. Preserve source distance/time units, note coordinate systems (e.g., GCJ-02 for Amap), and flag traffic assumptions.
 
 Use the tools exposed by OpenClaw for the `agentearth` MCP server.
 OpenClaw handles authentication. Do not send HTTP requests yourself.

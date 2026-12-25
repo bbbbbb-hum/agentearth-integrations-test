@@ -1,13 +1,13 @@
 ---
 name: "agentearth-marketplace-research"
-description: "Compare listings, prices, historical sales/price trends, and store profiles on Walmart, Shopee, Temu, eBay sold comps, AliExpress, Google Shopping, Home Depot, and AutoZone."
+description: "Search and compare products, prices, sold comps, trends, and stores across Walmart, Shopify, Shopee, Temu, eBay, AliExpress, Google Shopping, Home Depot, and AutoZone, including visual product search by photo."
 ---
 
 # agentearth-marketplace-research
 
-Compare listings, prices, historical sales/price trends, and store profiles on Walmart, Shopee, Temu, eBay sold comps, AliExpress, Google Shopping, Home Depot, and AutoZone.
+Search and compare products, prices, sold comps, trends, and stores across Walmart, Shopify, Shopee, Temu, eBay, AliExpress, Google Shopping, Home Depot, and AutoZone, including visual product search by photo.
 
-Pin the storefront country, currency, pack size, and date window before ranking offers or trends. Keep cumulative totals separate from rolling 30-day sales, and note Shopee Top500 snapshots are partial catalogs.
+Pin the storefront country, currency, pack size, and date window before ranking offers or trends, and keep cumulative totals separate from rolling 30-day sales.
 
 Use the tools exposed by Claude Code for the `agentearth` MCP server.
 Claude Code handles authentication. Do not send HTTP requests yourself.

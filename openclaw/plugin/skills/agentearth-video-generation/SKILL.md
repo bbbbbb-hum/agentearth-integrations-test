@@ -1,13 +1,13 @@
 ---
 name: "agentearth-video-generation"
-description: "Generate AI videos, animate images, or extend clips via Veo, Seedance, Kling, PixVerse, Vidu, Wan, MiniMax, Muse, or Grok Imagine Video for ads, demos, and storyboards."
+description: "Generate, animate, and extend AI videos with Veo, Seedance, Kling, PixVerse, Vidu, Wan, HappyWan, MAGI-2, MiniMax, Muse, and Grok Imagine Video for ads, demos, and storyboards."
 ---
 
 # agentearth-video-generation
 
-Generate AI videos, animate images, or extend clips via Veo, Seedance, Kling, PixVerse, Vidu, Wan, MiniMax, Muse, or Grok Imagine Video for ads, demos, and storyboards.
+Generate, animate, and extend AI videos with Veo, Seedance, Kling, PixVerse, Vidu, Wan, HappyWan, MAGI-2, MiniMax, Muse, and Grok Imagine Video for ads, demos, and storyboards.
 
-Specify subject motion, camera direction, duration, and aspect ratio, and check reference-image support before submitting. When a provider returns an async job, poll that job's status instead of submitting a duplicate.
+Specify subject motion, camera direction, duration, and aspect ratio, and check reference-image and first/last-frame compatibility before submitting. When a provider returns an async job, poll that job's status instead of submitting a duplicate.
 
 Use the tools exposed by OpenClaw for the `agentearth` MCP server.
 OpenClaw handles authentication. Do not send HTTP requests yourself.

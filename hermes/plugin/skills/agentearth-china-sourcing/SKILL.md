@@ -1,13 +1,13 @@
 ---
 name: "agentearth-china-sourcing"
-description: "Use when the user asks AgentEarth (ae/AE) to find 1688 wholesale offers or factories by filters or photo, estimate domestic shipping, or inspect listings and reviews on Taobao, Tmall, JD, and Xianyu."
+description: "Use when the user asks AgentEarth (ae/AE) to source 1688 factories or search products by keyword or photo across Taobao, Tmall, JD, Pinduoduo, Vipshop, Douyin Mall, Suning, Xianyu, and SMZDM for prices, 180-day trends, product videos, and reviews."
 ---
 
 # agentearth-china-sourcing
 
-Use when the user asks AgentEarth (ae/AE) to find 1688 wholesale offers or factories by filters or photo, estimate domestic shipping, or inspect listings and reviews on Taobao, Tmall, JD, and Xianyu.
+Use when the user asks AgentEarth (ae/AE) to source 1688 factories or search products by keyword or photo across Taobao, Tmall, JD, Pinduoduo, Vipshop, Douyin Mall, Suning, Xianyu, and SMZDM for prices, 180-day trends, product videos, and reviews.
 
-Keep factory profiles separate from product offers, and match specs and quantity tiers before comparing unit prices. Report shipping as an estimate and include original listing links.
+Keep factory profiles separate from product offers, match specs and quantity tiers before comparing unit prices, report shipping as an estimate, and include listing links.
 
 Call the tools listed below from the connected `agentearth-plugin` MCP server.
 Use the tool names exposed by Hermes for that server.

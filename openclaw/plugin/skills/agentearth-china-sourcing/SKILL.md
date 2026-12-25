@@ -1,13 +1,13 @@
 ---
 name: "agentearth-china-sourcing"
-description: "Source 1688 wholesale offers and factories (by filters or image) with province shipping estimates, and inspect product details, prices, and reviews on Taobao, Tmall, JD, and Xianyu."
+description: "Source 1688 wholesale factories and search China e-commerce—Taobao, Tmall, JD, Pinduoduo, Vipshop, Douyin Mall, Suning, Xianyu, and SMZDM—by keyword or photo for SKU prices, 180-day trends, shipping, videos, and reviews."
 ---
 
 # agentearth-china-sourcing
 
-Source 1688 wholesale offers and factories (by filters or image) with province shipping estimates, and inspect product details, prices, and reviews on Taobao, Tmall, JD, and Xianyu.
+Source 1688 wholesale factories and search China e-commerce—Taobao, Tmall, JD, Pinduoduo, Vipshop, Douyin Mall, Suning, Xianyu, and SMZDM—by keyword or photo for SKU prices, 180-day trends, shipping, videos, and reviews.
 
-Keep factory profiles separate from product offers, and match specs and quantity tiers before comparing unit prices. Report shipping as an estimate and include original listing links.
+Keep factory profiles separate from product offers, match specs and quantity tiers before comparing unit prices, report shipping as an estimate, and include listing links.
 
 Use the tools exposed by OpenClaw for the `agentearth` MCP server.
 OpenClaw handles authentication. Do not send HTTP requests yourself.

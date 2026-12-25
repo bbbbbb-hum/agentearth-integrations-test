@@ -1,13 +1,13 @@
 ---
 name: "agentearth-crypto-market-data"
-description: "Check live and historical cryptocurrency prices, market caps, trading volumes, OHLC candles, and derivatives via CoinGecko. Look up coins by ID or contract address, inspect DeFi DEX lists and newly updated on-chain liquidity pools, browse NFT collections and contracts, and view public company crypto treasuries."
+description: "Research cryptocurrency markets, on-chain activity, and Web3 projects across CoinGecko, GeckoTerminal, and RootData. Track live and historical token prices, market caps, volumes, OHLC candles, derivatives, DEX liquidity pools, NFT collections, and public crypto treasuries, and investigate crypto projects, VC firms, investors, and teams by keyword, contract address, or X handle."
 ---
 
 # agentearth-crypto-market-data
 
-Check live and historical cryptocurrency prices, market caps, trading volumes, OHLC candles, and derivatives via CoinGecko. Look up coins by ID or contract address, inspect DeFi DEX lists and newly updated on-chain liquidity pools, browse NFT collections and contracts, and view public company crypto treasuries.
+Research cryptocurrency markets, on-chain activity, and Web3 projects across CoinGecko, GeckoTerminal, and RootData. Track live and historical token prices, market caps, volumes, OHLC candles, derivatives, DEX liquidity pools, NFT collections, and public crypto treasuries, and investigate crypto projects, VC firms, investors, and teams by keyword, contract address, or X handle.
 
-Resolve the asset ID or chain and contract address before querying prices or pools. Report quote currency, sampling interval, and timestamp, separating price moves from volume moves.
+Resolve the asset ID, chain, contract address, or RootData ID before querying prices, pools, or profiles. Report quote currency, sampling interval, and timestamp, separating price moves from volume moves.
 
 Use the tools exposed by Grok Build for the `agentearth-plugin` MCP server.
 Grok Build handles authentication. Do not send HTTP requests yourself.

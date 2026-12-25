@@ -1,13 +1,13 @@
 ---
 name: "agentearth-document-processing"
-description: "Extract text/OCR from PDF, Word, and PPT, merge or edit PDFs, answer image Q&A with Moondream, analyze MP4 videos into shots/scenes, and run Deepgram Read text analysis."
+description: "Parse PDF, Word, and PPT files, merge/edit PDFs, run Google Cloud Vision and product-image price-tag OCR, query or compare images with Moondream, break MP4 videos into shots/scenes, and run Deepgram Read analysis."
 ---
 
 # agentearth-document-processing
 
-Extract text/OCR from PDF, Word, and PPT, merge or edit PDFs, answer image Q&A with Moondream, analyze MP4 videos into shots/scenes, and run Deepgram Read text analysis.
+Parse PDF, Word, and PPT files, merge/edit PDFs, run Google Cloud Vision and product-image price-tag OCR, query or compare images with Moondream, break MP4 videos into shots/scenes, and run Deepgram Read analysis.
 
-Use text extraction for searchable PDFs and OCR for scans; require direct public URLs for image/MP4 analysis. Keep page order, flag unreadable spans, and separate visible video evidence from interpretation.
+Use text extraction for searchable PDFs and OCR for scans, forms, or product packaging. Keep page order and separate visual observations from interpretation.
 
 Use the tools exposed by Claude Code for the `agentearth` MCP server.
 Claude Code handles authentication. Do not send HTTP requests yourself.

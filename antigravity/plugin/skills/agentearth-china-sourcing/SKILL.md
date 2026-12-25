@@ -1,13 +1,13 @@
 ---
 name: "agentearth-china-sourcing"
-description: "Source wholesale products and factories in China and check mainland retail listings. Search 1688 by category filters or reference image, shortlist factories by repurchase rate, estimate domestic shipping by province, and inspect product details, SKU variants, sales, or buyer reviews on Taobao, Tmall, JD, and Xianyu."
+description: "Source wholesale suppliers and research retail products across China's e-commerce ecosystem—covering 1688, Taobao, Tmall, JD, Pinduoduo, Vipshop, Douyin Mall, Suning, Xianyu, and SMZDM deals. Search by keyword or product photo, shortlist 1688 factories with domestic shipping estimates, compare SKU variants, specs, 180-day price history, hot rankings, buyer reviews, and Taobao/Tmall product videos."
 ---
 
 # agentearth-china-sourcing
 
-Source wholesale products and factories in China and check mainland retail listings. Search 1688 by category filters or reference image, shortlist factories by repurchase rate, estimate domestic shipping by province, and inspect product details, SKU variants, sales, or buyer reviews on Taobao, Tmall, JD, and Xianyu.
+Source wholesale suppliers and research retail products across China's e-commerce ecosystem—covering 1688, Taobao, Tmall, JD, Pinduoduo, Vipshop, Douyin Mall, Suning, Xianyu, and SMZDM deals. Search by keyword or product photo, shortlist 1688 factories with domestic shipping estimates, compare SKU variants, specs, 180-day price history, hot rankings, buyer reviews, and Taobao/Tmall product videos.
 
-Keep factory profiles separate from product offers, and match specs and quantity tiers before comparing unit prices. Report shipping as an estimate and include original listing links.
+Keep factory profiles separate from product offers, match specs and quantity tiers before comparing unit prices, report shipping as an estimate, and include listing links.
 
 Use the tools exposed by Antigravity for the `agentearth` MCP server.
 Antigravity handles authentication. Do not send HTTP requests yourself.

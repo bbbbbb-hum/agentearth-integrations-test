@@ -1,13 +1,13 @@
 ---
 name: "agentearth-crypto-market-data"
-description: "Check live crypto prices, market cap, OHLC history, DEX liquidity pools, NFT collections, and public treasury holdings by coin ID, chain, or contract via CoinGecko."
+description: "Research crypto markets and Web3 projects via CoinGecko and RootData: live prices, market cap, OHLC, DEX liquidity pools, NFTs, public treasuries, and project, VC firm, investor, and team profiles."
 ---
 
 # agentearth-crypto-market-data
 
-Check live crypto prices, market cap, OHLC history, DEX liquidity pools, NFT collections, and public treasury holdings by coin ID, chain, or contract via CoinGecko.
+Research crypto markets and Web3 projects via CoinGecko and RootData: live prices, market cap, OHLC, DEX liquidity pools, NFTs, public treasuries, and project, VC firm, investor, and team profiles.
 
-Resolve the asset ID or chain and contract address before querying prices or pools. Report quote currency, sampling interval, and timestamp, separating price moves from volume moves.
+Resolve the asset ID, chain, contract address, or RootData ID before querying prices, pools, or profiles. Report quote currency, sampling interval, and timestamp, separating price moves from volume moves.
 
 Use the tools exposed by Claude Code for the `agentearth` MCP server.
 Claude Code handles authentication. Do not send HTTP requests yourself.

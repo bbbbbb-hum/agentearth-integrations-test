@@ -1,13 +1,13 @@
 ---
 name: "agentearth-document-processing"
-description: "Use when the user asks AgentEarth (ae/AE) to extract text/OCR from PDF, Word, or PPT, merge/edit PDFs, ask image Q&A with Moondream, analyze public MP4 videos, or run Deepgram Read text analysis."
+description: "Use when the user asks AgentEarth (ae/AE) to parse or edit PDF/Word/PPT files, run Google Cloud Vision or product-image OCR, query or compare images, analyze MP4 videos by shot, or run Deepgram Read text analytics."
 ---
 
 # agentearth-document-processing
 
-Use when the user asks AgentEarth (ae/AE) to extract text/OCR from PDF, Word, or PPT, merge/edit PDFs, ask image Q&A with Moondream, analyze public MP4 videos, or run Deepgram Read text analysis.
+Use when the user asks AgentEarth (ae/AE) to parse or edit PDF/Word/PPT files, run Google Cloud Vision or product-image OCR, query or compare images, analyze MP4 videos by shot, or run Deepgram Read text analytics.
 
-Use text extraction for searchable PDFs and OCR for scans; require direct public URLs for image/MP4 analysis. Keep page order, flag unreadable spans, and separate visible video evidence from interpretation.
+Use text extraction for searchable PDFs and OCR for scans, forms, or product packaging. Keep page order and separate visual observations from interpretation.
 
 Call the tools listed below from the connected `agentearth-plugin` MCP server.
 Use the tool names exposed by Hermes for that server.

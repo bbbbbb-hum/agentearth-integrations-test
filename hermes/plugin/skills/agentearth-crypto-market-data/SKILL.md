@@ -1,13 +1,13 @@
 ---
 name: "agentearth-crypto-market-data"
-description: "Use when the user asks AgentEarth (ae/AE) to check crypto prices, market caps, OHLC charts, DEX liquidity pools, NFT contracts, or public treasuries via CoinGecko."
+description: "Use when the user asks AgentEarth (ae/AE) to research crypto prices, market caps, OHLC charts, DEX liquidity pools, NFT contracts, public treasuries, or Web3 projects, VC firms, and teams via CoinGecko and RootData."
 ---
 
 # agentearth-crypto-market-data
 
-Use when the user asks AgentEarth (ae/AE) to check crypto prices, market caps, OHLC charts, DEX liquidity pools, NFT contracts, or public treasuries via CoinGecko.
+Use when the user asks AgentEarth (ae/AE) to research crypto prices, market caps, OHLC charts, DEX liquidity pools, NFT contracts, public treasuries, or Web3 projects, VC firms, and teams via CoinGecko and RootData.
 
-Resolve the asset ID or chain and contract address before querying prices or pools. Report quote currency, sampling interval, and timestamp, separating price moves from volume moves.
+Resolve the asset ID, chain, contract address, or RootData ID before querying prices, pools, or profiles. Report quote currency, sampling interval, and timestamp, separating price moves from volume moves.
 
 Call the tools listed below from the connected `agentearth-plugin` MCP server.
 Use the tool names exposed by Hermes for that server.

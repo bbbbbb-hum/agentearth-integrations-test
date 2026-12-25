@@ -1,13 +1,13 @@
 ---
 name: "agentearth-document-processing"
-description: "Extract text and structured data from PDFs, Word, PowerPoint, and scans, manipulate PDFs, and analyze images, videos, or text. Run OCR, merge PDFs, and update metadata, ask visual Q&A questions on images with Moondream, break public MP4 links into shots and scenes via video understanding, and run Deepgram Read sentiment/topic analysis."
+description: "Parse documents, run high-accuracy OCR, and analyze visual or text media end to end. Extract text and tables from PDF, Word, PowerPoint, and scans, run Google Cloud Vision multilingual OCR and product-image OCR (packaging text, price tags, badges), merge or edit PDFs, compare and query images via Moondream and image understanding, break MP4 videos into shots and scenes, and run Deepgram Read text analytics."
 ---
 
 # agentearth-document-processing
 
-Extract text and structured data from PDFs, Word, PowerPoint, and scans, manipulate PDFs, and analyze images, videos, or text. Run OCR, merge PDFs, and update metadata, ask visual Q&A questions on images with Moondream, break public MP4 links into shots and scenes via video understanding, and run Deepgram Read sentiment/topic analysis.
+Parse documents, run high-accuracy OCR, and analyze visual or text media end to end. Extract text and tables from PDF, Word, PowerPoint, and scans, run Google Cloud Vision multilingual OCR and product-image OCR (packaging text, price tags, badges), merge or edit PDFs, compare and query images via Moondream and image understanding, break MP4 videos into shots and scenes, and run Deepgram Read text analytics.
 
-Use text extraction for searchable PDFs and OCR for scans; require direct public URLs for image/MP4 analysis. Keep page order, flag unreadable spans, and separate visible video evidence from interpretation.
+Use text extraction for searchable PDFs and OCR for scans, forms, or product packaging. Keep page order and separate visual observations from interpretation.
 
 Use the tools exposed by Antigravity for the `agentearth` MCP server.
 Antigravity handles authentication. Do not send HTTP requests yourself.

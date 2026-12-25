@@ -1,13 +1,13 @@
 ---
 name: "agentearth-video-generation"
-description: "AI video generation from text prompts, first/last frames, or reference media: animate still images or extend clips with Veo 3.1, Seedance, Kling, PixVerse, Vidu, Wan 3.0, MiniMax, Muse Video, and Grok Imagine Video for ads, product demos, storyboards, and short social clips with controllable motion and aspect ratios."
+description: "Generate, animate, and extend AI videos from text prompts, first/last frames, or multimodal reference media with Veo 3.1, Seedance, Kling, PixVerse, Vidu, Wan 3.0, HappyWan, MAGI-2 (Sand AI), MiniMax, Muse Video, and Grok Imagine Video—producing ads, product showcases, storyboards, and social clips with native audio and controllable camera motion."
 ---
 
 # agentearth-video-generation
 
-AI video generation from text prompts, first/last frames, or reference media: animate still images or extend clips with Veo 3.1, Seedance, Kling, PixVerse, Vidu, Wan 3.0, MiniMax, Muse Video, and Grok Imagine Video for ads, product demos, storyboards, and short social clips with controllable motion and aspect ratios.
+Generate, animate, and extend AI videos from text prompts, first/last frames, or multimodal reference media with Veo 3.1, Seedance, Kling, PixVerse, Vidu, Wan 3.0, HappyWan, MAGI-2 (Sand AI), MiniMax, Muse Video, and Grok Imagine Video—producing ads, product showcases, storyboards, and social clips with native audio and controllable camera motion.
 
-Specify subject motion, camera direction, duration, and aspect ratio, and check reference-image support before submitting. When a provider returns an async job, poll that job's status instead of submitting a duplicate.
+Specify subject motion, camera direction, duration, and aspect ratio, and check reference-image and first/last-frame compatibility before submitting. When a provider returns an async job, poll that job's status instead of submitting a duplicate.
 
 Use the tools exposed by Grok Build for the `agentearth-plugin` MCP server.
 Grok Build handles authentication. Do not send HTTP requests yourself.

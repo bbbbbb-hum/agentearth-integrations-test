@@ -1,13 +1,13 @@
 ---
 name: "agentearth-marketplace-research"
-description: "Compare product listings, prices, sold comps, historical trends, and seller profiles across global retail marketplaces. Covers Walmart, Shopee, Temu, eBay (including sold listings), AliExpress, Google Shopping, Home Depot, and AutoZone, plus historical price/sales/rating series and Shopee store reviews and snapshots."
+description: "Search and compare products, prices, sales trends, and sellers across global retail marketplaces—including Walmart, Shopify, Shopee, Temu, eBay (with sold comps), AliExpress, Google Shopping, Home Depot, and AutoZone. Find similar items by keyword or product photo across Shopify, Amazon, and AliExpress, track price/sales/rating history, and inspect store reviews and rankings."
 ---
 
 # agentearth-marketplace-research
 
-Compare product listings, prices, sold comps, historical trends, and seller profiles across global retail marketplaces. Covers Walmart, Shopee, Temu, eBay (including sold listings), AliExpress, Google Shopping, Home Depot, and AutoZone, plus historical price/sales/rating series and Shopee store reviews and snapshots.
+Search and compare products, prices, sales trends, and sellers across global retail marketplaces—including Walmart, Shopify, Shopee, Temu, eBay (with sold comps), AliExpress, Google Shopping, Home Depot, and AutoZone. Find similar items by keyword or product photo across Shopify, Amazon, and AliExpress, track price/sales/rating history, and inspect store reviews and rankings.
 
-Pin the storefront country, currency, pack size, and date window before ranking offers or trends. Keep cumulative totals separate from rolling 30-day sales, and note Shopee Top500 snapshots are partial catalogs.
+Pin the storefront country, currency, pack size, and date window before ranking offers or trends, and keep cumulative totals separate from rolling 30-day sales.
 
 Use the tools exposed by Grok Build for the `agentearth-plugin` MCP server.
 Grok Build handles authentication. Do not send HTTP requests yourself.
