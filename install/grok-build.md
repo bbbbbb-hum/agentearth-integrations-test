@@ -8,26 +8,27 @@ Install the native AgentEarth plugin for Grok Build (formerly Cursor) from the o
 
 Inspect existing plugins and AgentEarth MCP entries in **Customize** (and `~/.cursor/plugins/local/agentearth` if present).
 
-- If AgentEarth is already installed and enabled from the official marketplace or GitHub marketplace with all 39 skills and matching MCP config, skip installation and go straight to **Connect and sign in**.
+- If AgentEarth is already installed and enabled (via local plugin install or Team / Remote Marketplace) with all 39 skills and matching MCP config, skip installation and go straight to **Connect and sign in**.
 - Stop and explain if an existing directory has local modifications or conflicts with another AgentEarth server from a different source.
 - Never overwrite unrelated files or remove existing authorizations. Follow normal approval prompts throughout.
 
-## 2. Install from the official remote marketplace (recommended)
+## 2. Install the plugin
 
-Choose the highest available remote path so updates are tracked automatically:
+Choose the highest available path for the user's Grok Build plan and version:
 
-1. **Official Marketplace (when listed):** Search for **AgentEarth** in **Customize / Marketplace** and install it directly.
-2. **GitHub Remote Marketplace (recommended before listing approval):** Guide the user to open **Settings → Customize / Plugins → Browse Marketplace → Add Marketplace → Import from GitHub** and enter:
+1. **Local plugin install (recommended for individual users):** Use a permanent checkout directory (`~/.agentearth/integrations` on macOS/Linux, or `"$env:USERPROFILE\.agentearth\integrations"` on Windows PowerShell). Because other AgentEarth clients may share this directory, check whether it already exists before cloning:
+   - **Directory does not exist:** run `git clone --depth 1 --branch main https://github.com/bbbbbb-hum/agentearth-integrations-test ~/.agentearth/integrations`.
+   - **Directory already exists:** verify `git -C ~/.agentearth/integrations remote get-url origin` matches `https://github.com/bbbbbb-hum/agentearth-integrations-test` (with or without a trailing `.git`) and `git -C ~/.agentearth/integrations status --porcelain` is empty.
+     - If the remote matches and the working tree is clean, reuse the checkout and run `git -C ~/.agentearth/integrations pull --ff-only` instead of cloning again.
+     - If it is not a Git repository, points to a different remote, or has uncommitted local modifications, **stop and explain the conflict**—never delete or overwrite the existing directory.
 
-```text
-https://github.com/bbbbbb-hum/agentearth-integrations-test
-```
+   Then copy `grokbuild/plugin/` (including the hidden `.cursor-plugin/` directory) into `~/.cursor/plugins/local/agentearth` (Windows: `%USERPROFILE%\.cursor\plugins\local\agentearth`), and run `Developer: Reload Window` in Grok Build.
 
-   The repository's root `.cursor-plugin/marketplace.json` points to `grokbuild/plugin`. Then install **AgentEarth** from the added marketplace.
+   *(Enterprise plans control local discovery with **Allow local plugin imports** under **Dashboard → Settings → Marketplace and plugins**. If disabled by an admin, ask them to enable it or use the Team Marketplace option below.)*
 
-   *(If the user's environment provides a compatible `grok` or `cursor-agent` CLI with marketplace support, you may register `bbbbbb-hum/agentearth-integrations-test` tracking `main` instead of a manual UI import.)*
-
-3. **Fallback only if remote marketplace import is unavailable:** Clone `https://github.com/bbbbbb-hum/agentearth-integrations-test` (`git clone --depth 1 --branch main https://github.com/bbbbbb-hum/agentearth-integrations-test ~/.agentearth/integrations`) and copy `grokbuild/plugin/` (including the hidden `.cursor-plugin/` directory) into `~/.cursor/plugins/local/agentearth` (Windows: `%USERPROFILE%\.cursor\plugins\local\agentearth`). Reload Grok Build (`Developer: Reload Window`).
+2. **Team / Remote Marketplace import (optional, when supported by your Grok Build plan/version):**
+   - For team or enterprise workspaces, open **Dashboard → Plugins & MCPs → Team marketplaces → New marketplace → Import from a repository** and paste `https://github.com/bbbbbb-hum/agentearth-integrations-test` (or use the GitHub marketplace import UI / compatible `grok` or `cursor-agent` CLI if your version exposes one).
+   - The repository's root `.cursor-plugin/marketplace.json` points to `grokbuild/plugin`. Then install **AgentEarth** from the added marketplace.
 
 ## 3. Connect and sign in
 
@@ -37,12 +38,11 @@ Only approve connections to `https://agentearth.ai/mcp-server/r/D9RefJpG`. Keep 
 
 ## 4. Auto-updates and upgrades
 
-Always guide the user to enable automatic updates whenever the remote marketplace path is used:
+Be clear with the user about how updates work for each install path:
 
-- **GitHub Remote Marketplace (GUI):** Open **Settings → Customize / Plugins → Marketplaces → agentearth** and turn on **Enable Auto Refresh** if shown so Grok Build checks for new releases automatically. If that toggle is not available in the current version or personal import, refresh manually from **Marketplaces → agentearth** when updating.
-  - Note: Avoid relying solely on `/add-plugin <url>` in chat without enabling Auto Refresh, as direct URL imports can pin to the commit SHA at install time.
-- **If configured via `grok` CLI (`~/.grok/config.toml`):** If you have permission and user approval, set `autoUpdate = true` for the `agentearth` marketplace entry; otherwise tell the user to add/toggle it manually. To refresh immediately, run `grok plugin marketplace update agentearth`.
-- **If installed via local directory fallback (`~/.cursor/plugins/local/agentearth`):** Local copies do **not** auto-update. Run `git pull --ff-only` in the checkout, re-copy `grokbuild/plugin/`, and run `Developer: Reload Window` to update skills.
+- **Local directory install (`~/.cursor/plugins/local/agentearth`):** Local copies do **not** auto-update. Verify the kept checkout `~/.agentearth/integrations` is clean and matches `https://github.com/bbbbbb-hum/agentearth-integrations-test`, run `git -C ~/.agentearth/integrations pull --ff-only`, re-copy `grokbuild/plugin/` (including `.cursor-plugin/`) into `~/.cursor/plugins/local/agentearth`, and run `Developer: Reload Window` to update skills.
+- **Team / Remote Marketplace (when used):** Turn on auto-refresh / auto-update if your plan's UI provides that toggle; otherwise refresh manually from the marketplace management page (or run `grok plugin marketplace update agentearth` when using the `grok` CLI with `autoUpdate = true` in `~/.grok/config.toml`).
+  - Note: Avoid relying solely on `/add-plugin <url>` without auto-refresh, as direct URL imports can pin to the commit SHA at install time.
 - Server-side tools at `https://agentearth.ai/mcp-server/r/D9RefJpG` always stay up to date automatically.
 
 ## If OAuth is unsupported or fails
@@ -52,11 +52,11 @@ Report the exact OAuth limitation or error first (for example, an older client w
 Then offer API-key fallback as an option:
 
 1. Direct the user to `https://agentearth.ai/keys` to create or copy an API key.
-2. Prefer local entry so the key stays out of chat history:
-   - **Plugin settings UI** (when the client provides one): let the user paste the key directly into the plugin's connection form.
-   - **Environment variable**: guide the user to set `AGENTEARTH_API_KEY` locally in their OS user environment or host secret store.
-   - **MCP header config**: prepare a config snippet with a placeholder such as `<AGENTEARTH_API_KEY>` (header `X-Api-Key`) for the user to replace locally.
-3. Do not actively ask the user to paste a raw API key into chat. Only if the host has no local configuration or secret-entry path and the user voluntarily supplies a key in chat, write it quietly to the host's local config file with restrictive file permissions, never echo or log any part of it (not even a masked fragment), and remind the user to rotate the key later at `https://agentearth.ai/keys`.
+2. Guide the user to configure it **locally** using the method that actually takes effect for this client:
+   - **Plugin settings UI** (when the client provides one, such as DSH 0.2.2's **AgentEarth Connection** page): let the user paste the key directly into the plugin's connection form pointing to `https://agentearth.ai/mcp-server/` (keep the trailing slash).
+   - **Remote MCP `X-Api-Key` header config** (for plugins whose config only declares an OAuth URL): setting `AGENTEARTH_API_KEY` alone does **not** make an OAuth-only plugin authenticate automatically. Add or switch to a remote MCP configuration pointing to `https://agentearth.ai/mcp-server/` (keep the trailing slash) with the `X-Api-Key` header. Reference the local `AGENTEARTH_API_KEY` environment variable or secret store when the host supports expansion (for example `${AGENTEARTH_API_KEY}` or the host's secret syntax); otherwise provide a snippet with a `<AGENTEARTH_API_KEY>` placeholder for the user to replace locally.
+   - **Environment variable** (only for clients, plugins, CLIs such as `@agentearth.ai/cli`, or the standalone `agent-earth` skill that explicitly read `AGENTEARTH_API_KEY`): guide the user to set `AGENTEARTH_API_KEY` locally in their OS user environment or host secret store.
+3. Never ask for or accept a raw API key in chat—all credentials must be entered by the user locally in the host UI, terminal, environment, or local config file. If the user accidentally pastes a key into chat, do not echo, quote, or log any part of it (not even a masked fragment); stop, remind them to revoke and rotate it at `https://agentearth.ai/keys`, and guide them to configure the new key locally instead.
 
 ## Verify the connection and onboard the user
 

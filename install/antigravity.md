@@ -16,10 +16,24 @@ Otherwise, confirm the Antigravity CLI (`agy`) is installed and inspect existing
 
 ## 2. Install from the official GitHub repository (pre-Marketplace path)
 
-Clone the official repository into a new permanent directory owned by the user (for example, `~/.agentearth/integrations` or `%USERPROFILE%\.agentearth\integrations`). Keep this checkout so future updates only require `git pull`.
+Use a permanent checkout directory owned by the user (`~/.agentearth/integrations` on macOS/Linux, or `"$env:USERPROFILE\.agentearth\integrations"` on Windows PowerShell). Because other AgentEarth clients may share this directory, check whether it already exists before cloning:
+
+- **Directory does not exist:** run `git clone --depth 1 --branch main https://github.com/bbbbbb-hum/agentearth-integrations-test ~/.agentearth/integrations`.
+- **Directory already exists:** verify `git -C ~/.agentearth/integrations remote get-url origin` matches `https://github.com/bbbbbb-hum/agentearth-integrations-test` (with or without a trailing `.git`) and `git -C ~/.agentearth/integrations status --porcelain` is empty.
+  - If the remote matches and the working tree is clean, reuse the checkout and run `git -C ~/.agentearth/integrations pull --ff-only` instead of cloning again.
+  - If it is not a Git repository, points to a different remote, or has uncommitted local modifications, **stop and explain the conflict**—never delete or overwrite the existing directory.
+
+Then validate and install from the checkout (keep the directory so future updates only require `git pull --ff-only`):
 
 ```sh
+# 1. If ~/.agentearth/integrations does not exist:
 git clone --depth 1 --branch main https://github.com/bbbbbb-hum/agentearth-integrations-test ~/.agentearth/integrations
+
+# 2. If it already exists, first verify remote origin matches https://github.com/bbbbbb-hum/agentearth-integrations-test
+#    and `git -C ~/.agentearth/integrations status --porcelain` is empty, then:
+git -C ~/.agentearth/integrations pull --ff-only
+
+# 3. Validate and install:
 cd ~/.agentearth/integrations
 agy plugin validate --strict ./antigravity/plugin
 agy plugin install ./antigravity/plugin
@@ -60,11 +74,11 @@ Report the exact OAuth limitation or error first (for example, an older client w
 Then offer API-key fallback as an option:
 
 1. Direct the user to `https://agentearth.ai/keys` to create or copy an API key.
-2. Prefer local entry so the key stays out of chat history:
-   - **Plugin settings UI** (when the client provides one): let the user paste the key directly into the plugin's connection form.
-   - **Environment variable**: guide the user to set `AGENTEARTH_API_KEY` locally in their OS user environment or host secret store.
-   - **MCP header config**: prepare a config snippet with a placeholder such as `<AGENTEARTH_API_KEY>` (header `X-Api-Key`) for the user to replace locally.
-3. Do not actively ask the user to paste a raw API key into chat. Only if the host has no local configuration or secret-entry path and the user voluntarily supplies a key in chat, write it quietly to the host's local config file with restrictive file permissions, never echo or log any part of it (not even a masked fragment), and remind the user to rotate the key later at `https://agentearth.ai/keys`.
+2. Guide the user to configure it **locally** using the method that actually takes effect for this client:
+   - **Plugin settings UI** (when the client provides one, such as DSH 0.2.2's **AgentEarth Connection** page): let the user paste the key directly into the plugin's connection form pointing to `https://agentearth.ai/mcp-server/` (keep the trailing slash).
+   - **Remote MCP `X-Api-Key` header config** (for plugins whose config only declares an OAuth URL): setting `AGENTEARTH_API_KEY` alone does **not** make an OAuth-only plugin authenticate automatically. Add or switch to a remote MCP configuration pointing to `https://agentearth.ai/mcp-server/` (keep the trailing slash) with the `X-Api-Key` header. Reference the local `AGENTEARTH_API_KEY` environment variable or secret store when the host supports expansion (for example `${AGENTEARTH_API_KEY}` or the host's secret syntax); otherwise provide a snippet with a `<AGENTEARTH_API_KEY>` placeholder for the user to replace locally.
+   - **Environment variable** (only for clients, plugins, CLIs such as `@agentearth.ai/cli`, or the standalone `agent-earth` skill that explicitly read `AGENTEARTH_API_KEY`): guide the user to set `AGENTEARTH_API_KEY` locally in their OS user environment or host secret store.
+3. Never ask for or accept a raw API key in chat—all credentials must be entered by the user locally in the host UI, terminal, environment, or local config file. If the user accidentally pastes a key into chat, do not echo, quote, or log any part of it (not even a masked fragment); stop, remind them to revoke and rotate it at `https://agentearth.ai/keys`, and guide them to configure the new key locally instead.
 
 ## Verify the connection and onboard the user
 
