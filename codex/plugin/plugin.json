@@ -27,7 +27,7 @@
     "com.openai": {
       "interface": {
         "displayName": "AgentEarth",
-        "shortDescription": "2,800+ tools with one sign-in.",
+        "shortDescription": "The all-in-one toolkit.",
         "longDescription": "The all-in-one toolkit. Access 2,800+ tools for AI image and video generation, e-commerce analytics, social media research, financial data, and web search. One sign-in, no API keys required.",
         "developerName": "AgentEarth",
         "category": "Productivity",
