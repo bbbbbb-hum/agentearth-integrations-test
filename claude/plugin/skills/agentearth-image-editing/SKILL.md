@@ -1,13 +1,13 @@
 ---
 name: "agentearth-image-editing"
-description: "Edit, restore, and upscale images: Pixelcut/BRIA background removal, mask edits and outpainting via GPT Image, FLUX, or Qwen Image, old-photo repair, CodeFormer, IC-Light, Real-ESRGAN, SeedVR, and Recraft Crisp."
+description: "Edit, restore, upscale, and style images: Pixelcut/BRIA background removal, GPT Image/FLUX/Qwen mask edits and outpainting, FASHN/CatVTON virtual try-on, IC-Light relighting, CodeFormer repair, and Real-ESRGAN/SeedVR upscaling."
 ---
 
 # agentearth-image-editing
 
-Edit, restore, and upscale images: Pixelcut/BRIA background removal, mask edits and outpainting via GPT Image, FLUX, or Qwen Image, old-photo repair, CodeFormer, IC-Light, Real-ESRGAN, SeedVR, and Recraft Crisp.
+Edit, restore, upscale, and style images: Pixelcut/BRIA background removal, GPT Image/FLUX/Qwen mask edits and outpainting, FASHN/CatVTON virtual try-on, IC-Light relighting, CodeFormer repair, and Real-ESRGAN/SeedVR upscaling.
 
-Confirm which parts of the image must stay unchanged and check input format or mask requirements (e.g., Recraft Crisp requires PNG). Return the edited image link and flag reconstructed faces or lettering for visual verification.
+Preserve the requested subject, garment, logo, or layout constraints when choosing an edit, restoration, upscaling, or virtual try-on model, and return clear output image links.
 
 Use the tools exposed by Claude Code for the `agentearth` MCP server.
 Claude Code handles authentication. Do not send HTTP requests yourself.

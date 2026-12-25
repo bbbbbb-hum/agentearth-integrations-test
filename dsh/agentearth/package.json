@@ -42,12 +42,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/agentearth-ai/agentearth-integrations.git",
+    "url": "git+https://github.com/bbbbbb-hum/agentearth-integrations-test.git",
     "directory": "dsh/agentearth"
   },
-  "homepage": "https://github.com/agentearth-ai/agentearth-integrations/tree/main/dsh/agentearth#readme",
+  "homepage": "https://github.com/bbbbbb-hum/agentearth-integrations-test/tree/main/dsh/agentearth#readme",
   "bugs": {
-    "url": "https://github.com/agentearth-ai/agentearth-integrations/issues"
+    "url": "https://github.com/bbbbbb-hum/agentearth-integrations-test/issues"
   },
   "scripts": {
     "test": "node --check lib/index.js && node --check lib/mcp-fallback.js && node --check lib/skills.js && node --check lib/locales.js && node --check lib/client.js"

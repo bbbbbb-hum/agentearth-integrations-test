@@ -2,13 +2,13 @@
 
 Respond in the user's language.
 
-Install the native AgentEarth plugin for Codex (`agentearth@agentearth`) from the official GitHub repository `https://github.com/bbbbbb-hum/agentearth-integrations-test`. It bundles 50 AgentEarth skills (1 general skill and 49 specialist skills) and 1 remote MCP connection to `https://agentearth.ai/mcp-server/r/Vfx8YH83` (configured in `codex/plugin/mcp.json`) using Codex's own OAuth flow.
+Install the native AgentEarth plugin for Codex (`agentearth@agentearth`) from the official GitHub repository `https://github.com/bbbbbb-hum/agentearth-integrations-test`. It bundles 39 AgentEarth skills (1 general skill and 38 specialist skills) and 1 remote MCP connection to `https://agentearth.ai/mcp-server/r/Vfx8YH83` (configured in `codex/plugin/mcp.json`) using Codex's own OAuth flow.
 
 ## 1. Pre-flight check
 
 Inspect the configured marketplace, plugin, and MCP servers first with `codex plugin marketplace list --json` and `codex plugin list --json`.
 
-- If `agentearth@agentearth` is already installed and enabled from the GitHub remote marketplace (`https://github.com/bbbbbb-hum/agentearth-integrations-test`, ref `main`) with all 50 skills, skip installation and go straight to **Connect and sign in**.
+- If `agentearth@agentearth` is already installed and enabled from the GitHub remote marketplace (`https://github.com/bbbbbb-hum/agentearth-integrations-test`, ref `main`) with all 39 skills, skip installation and go straight to **Connect and sign in**.
 - If an earlier copy was registered from a **local directory**, ask the user before switching it to the GitHub remote marketplace so future updates work automatically. Keep existing OAuth authorizations intact.
 - Never downgrade a newer version. Stop and explain if the plugin source differs, the existing plugin was disabled, local edits are present, or another server conflicts.
 - Follow normal approval prompts throughout. Never remove an existing connection or disable another plugin. Do not submit authentication forms on the user's behalf.
@@ -25,7 +25,7 @@ codex plugin add agentearth@agentearth
 codex plugin list --marketplace agentearth --json
 ```
 
-Confirm that `agentearth@agentearth` is installed and enabled, that `codex/plugin/mcp.json` points to `https://agentearth.ai/mcp-server/r/Vfx8YH83`, and that 50 `skills/*/SKILL.md` files exist under the installed plugin path.
+Confirm that `agentearth@agentearth` is installed and enabled, that `codex/plugin/mcp.json` points to `https://agentearth.ai/mcp-server/r/Vfx8YH83`, and that 39 `skills/*/SKILL.md` files exist under the installed plugin path.
 
 ## 3. Connect and sign in
 

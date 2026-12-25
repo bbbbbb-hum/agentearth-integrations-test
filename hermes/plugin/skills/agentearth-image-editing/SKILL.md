@@ -1,13 +1,13 @@
 ---
 name: "agentearth-image-editing"
-description: "Use when the user asks AgentEarth (ae/AE) to edit, restore, relight, or upscale existing images: Pixelcut/BRIA background removal, GPT Image/FLUX/Qwen mask edits, outpainting, old-photo repair, CodeFormer, IC-Light, Real-ESRGAN, SeedVR, or Recraft Crisp."
+description: "Use when the user asks AgentEarth (ae/AE) to edit, restore, upscale, or relight images, remove backgrounds, run mask edits or outpainting, or run FASHN/CatVTON virtual try-on on apparel and model photos."
 ---
 
 # agentearth-image-editing
 
-Use when the user asks AgentEarth (ae/AE) to edit, restore, relight, or upscale existing images: Pixelcut/BRIA background removal, GPT Image/FLUX/Qwen mask edits, outpainting, old-photo repair, CodeFormer, IC-Light, Real-ESRGAN, SeedVR, or Recraft Crisp.
+Use when the user asks AgentEarth (ae/AE) to edit, restore, upscale, or relight images, remove backgrounds, run mask edits or outpainting, or run FASHN/CatVTON virtual try-on on apparel and model photos.
 
-Confirm which parts of the image must stay unchanged and check input format or mask requirements (e.g., Recraft Crisp requires PNG). Return the edited image link and flag reconstructed faces or lettering for visual verification.
+Preserve the requested subject, garment, logo, or layout constraints when choosing an edit, restoration, upscaling, or virtual try-on model, and return clear output image links.
 
 Call the tools listed below from the connected `agentearth-plugin` MCP server.
 Use the tool names exposed by Hermes for that server.

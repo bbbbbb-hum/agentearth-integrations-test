@@ -2,13 +2,13 @@
 
 Respond in the user's language.
 
-Install the native AgentEarth plugin for OpenClaw (`agentearth`). It bundles **50 AgentEarth skills** (1 general skill and 49 specialist skills) and 1 remote OAuth MCP server (`https://agentearth.ai/mcp-server/r/57aUcGbJ`).
+Install the native AgentEarth plugin for OpenClaw (`agentearth`). It bundles **39 AgentEarth skills** (1 general skill and 38 specialist skills) and 1 remote OAuth MCP server (`https://agentearth.ai/mcp-server/r/57aUcGbJ`).
 
 ## 1. Pre-flight check
 
 Verify that the `openclaw` CLI is installed and inspect existing plugins and MCP servers with `openclaw plugins list`.
 
-- If `agentearth` is already installed and enabled with 50 skills, check its install source and go straight to **Connect and sign in**.
+- If `agentearth` is already installed and enabled with 39 skills, check its install source and go straight to **Connect and sign in**.
 - Stop and explain if a same-named MCP server or a plugin from another source already exists (a standalone MCP server entry takes precedence over the plugin's entry).
 - Never delete or overwrite unrelated settings. Follow normal approval prompts and do not bypass security warnings or auto-accept permissions.
 - If installation cannot run inside the active gateway session, clearly show the exact commands for the user to run in their local terminal.

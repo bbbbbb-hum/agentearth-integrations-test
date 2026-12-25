@@ -2,7 +2,7 @@
 
 Respond in the user's language.
 
-Install the native AgentEarth plugin for Antigravity (`agentearth`) bundling 50 AgentEarth skills (1 general skill and 49 specialist skills) and 1 remote OAuth MCP server (`https://agentearth.ai/mcp-server/r/PGK9X7i2`).
+Install the native AgentEarth plugin for Antigravity (`agentearth`) bundling 39 AgentEarth skills (1 general skill and 38 specialist skills) and 1 remote OAuth MCP server (`https://agentearth.ai/mcp-server/r/PGK9X7i2`).
 
 ## 1. Pre-flight check
 
@@ -10,7 +10,7 @@ First check whether AgentEarth is already available in the official **Antigravit
 
 Otherwise, confirm the Antigravity CLI (`agy`) is installed and inspect existing plugins with `agy plugin list`:
 
-- If `agentearth` is already enabled with 50 skills and 1 MCP server (`https://agentearth.ai/mcp-server/r/PGK9X7i2`), skip installation and go straight to **Connect and sign in**.
+- If `agentearth` is already enabled with 39 skills and 1 MCP server (`https://agentearth.ai/mcp-server/r/PGK9X7i2`), skip installation and go straight to **Connect and sign in**.
 - For an upgrade from an earlier version, first confirm the user approves upgrading and that the installed plugin is unmodified.
 - Never downgrade a newer version, overwrite customized files, or install a duplicate if a conflicting plugin or server exists. Follow normal approval prompts throughout.
 
@@ -28,7 +28,7 @@ agy plugin list
 
 On Windows PowerShell, use `"$env:USERPROFILE\.agentearth\integrations"` instead of `~/.agentearth/integrations`. Review `antigravity/plugin/plugin.json`, the bundled skills, and `antigravity/plugin/mcp_config.json` (`serverUrl` must be `https://agentearth.ai/mcp-server/r/PGK9X7i2`) before installing.
 
-Stop on validation or install failure. On Windows, if replacing an older version reports access denied, ask the user to close Antigravity and retry. Confirm `agentearth` is enabled with 50 skills and 1 MCP server.
+Stop on validation or install failure. On Windows, if replacing an older version reports access denied, ask the user to close Antigravity and retry. Confirm `agentearth` is enabled with 39 skills and 1 MCP server.
 
 ## 3. Connect and sign in
 

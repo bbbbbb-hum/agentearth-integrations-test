@@ -2,13 +2,13 @@
 
 Respond in the user's language.
 
-Install the native AgentEarth plugin for Grok Build (formerly Cursor) from the official GitHub repository `https://github.com/bbbbbb-hum/agentearth-integrations-test`. It bundles **50 AgentEarth skills** (1 general skill and 49 specialist skills) and 1 remote OAuth MCP connector (`https://agentearth.ai/mcp-server/r/D9RefJpG`).
+Install the native AgentEarth plugin for Grok Build (formerly Cursor) from the official GitHub repository `https://github.com/bbbbbb-hum/agentearth-integrations-test`. It bundles **39 AgentEarth skills** (1 general skill and 38 specialist skills) and 1 remote OAuth MCP connector (`https://agentearth.ai/mcp-server/r/D9RefJpG`).
 
 ## 1. Pre-flight check
 
 Inspect existing plugins and AgentEarth MCP entries in **Customize** (and `~/.cursor/plugins/local/agentearth` if present).
 
-- If AgentEarth is already installed and enabled from the official marketplace or GitHub marketplace with all 50 skills and matching MCP config, skip installation and go straight to **Connect and sign in**.
+- If AgentEarth is already installed and enabled from the official marketplace or GitHub marketplace with all 39 skills and matching MCP config, skip installation and go straight to **Connect and sign in**.
 - Stop and explain if an existing directory has local modifications or conflicts with another AgentEarth server from a different source.
 - Never overwrite unrelated files or remove existing authorizations. Follow normal approval prompts throughout.
 
@@ -31,7 +31,7 @@ https://github.com/bbbbbb-hum/agentearth-integrations-test
 
 ## 3. Connect and sign in
 
-Open **Customize** in Grok Build and confirm the AgentEarth plugin (`agentearth`), its MCP server (`agentearth-plugin`), and all 50 skills appear. If authorization is pending, select the AgentEarth MCP server and complete OAuth sign-in in the user's browser.
+Open **Customize** in Grok Build and confirm the AgentEarth plugin (`agentearth`), its MCP server (`agentearth-plugin`), and all 39 skills appear. If authorization is pending, select the AgentEarth MCP server and complete OAuth sign-in in the user's browser.
 
 Only approve connections to `https://agentearth.ai/mcp-server/r/D9RefJpG`. Keep login details and the OAuth callback in the browser—do not paste credentials or callback URLs into chat.
 

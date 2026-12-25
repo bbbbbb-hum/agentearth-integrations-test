@@ -1,13 +1,13 @@
 ---
 name: "agentearth-image-editing"
-description: "Edit, restore, relight, and upscale existing photos or product images. Remove or swap backgrounds with Pixelcut and BRIA, apply mask edits or outpainting via GPT Image, FLUX, Qwen Image, Kling, or Seedream, restore old photos, fix faces with CodeFormer, relight with IC-Light, and upscale with Real-ESRGAN, SeedVR, Crystal Upscaler, or Recraft Crisp."
+description: "Edit, restore, upscale, and virtually style images from reference photos. Remove or replace backgrounds via Pixelcut and BRIA, run mask edits and outpainting with GPT Image, FLUX, and Qwen Image, preview apparel on models via FASHN and CatVTON virtual try-on, relight with IC-Light, restore old photos and faces with CodeFormer, and upscale via Real-ESRGAN, SeedVR, and Recraft Crisp."
 ---
 
 # agentearth-image-editing
 
-Edit, restore, relight, and upscale existing photos or product images. Remove or swap backgrounds with Pixelcut and BRIA, apply mask edits or outpainting via GPT Image, FLUX, Qwen Image, Kling, or Seedream, restore old photos, fix faces with CodeFormer, relight with IC-Light, and upscale with Real-ESRGAN, SeedVR, Crystal Upscaler, or Recraft Crisp.
+Edit, restore, upscale, and virtually style images from reference photos. Remove or replace backgrounds via Pixelcut and BRIA, run mask edits and outpainting with GPT Image, FLUX, and Qwen Image, preview apparel on models via FASHN and CatVTON virtual try-on, relight with IC-Light, restore old photos and faces with CodeFormer, and upscale via Real-ESRGAN, SeedVR, and Recraft Crisp.
 
-Confirm which parts of the image must stay unchanged and check input format or mask requirements (e.g., Recraft Crisp requires PNG). Return the edited image link and flag reconstructed faces or lettering for visual verification.
+Preserve the requested subject, garment, logo, or layout constraints when choosing an edit, restoration, upscaling, or virtual try-on model, and return clear output image links.
 
 Use the tools exposed by Grok Bot for the `agentearth-plugin` MCP server.
 Grok Bot handles authentication. Do not send HTTP requests yourself.

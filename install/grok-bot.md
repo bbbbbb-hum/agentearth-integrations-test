@@ -2,7 +2,7 @@
 
 Respond in the user's language.
 
-Connect AgentEarth to Grok Bot. The full plugin in `https://github.com/bbbbbb-hum/agentearth-integrations-test` (`grok-bot/plugin/`) bundles **50 AgentEarth skills** (1 general skill and 49 specialist skills) and 1 remote OAuth MCP connector (`https://agentearth.ai/mcp-server/r/Qy96XyNr`).
+Connect AgentEarth to Grok Bot. The full plugin in `https://github.com/bbbbbb-hum/agentearth-integrations-test` (`grok-bot/plugin/`) bundles **39 AgentEarth skills** (1 general skill and 38 specialist skills) and 1 remote OAuth MCP connector (`https://agentearth.ai/mcp-server/r/Qy96XyNr`).
 
 ## 1. Pre-flight check
 
@@ -15,15 +15,15 @@ Inspect the user's connected apps, installed plugins, and custom MCP connectors 
 
 Use the highest route available in the user's Grok Bot workspace:
 
-1. **Official Marketplace (preferred, full 50 skills + auto-updates):** Open **Connect apps**, search for **AgentEarth**, and add it.
-2. **Approved plugin import (full 50 skills):** If the Marketplace listing is not yet visible and the workspace offers an approved plugin import, import `grok-bot/plugin/` from `https://github.com/bbbbbb-hum/agentearth-integrations-test`. Its manifest is `.cursor-plugin/plugin.json`. (Do **not** import the repository's root `.cursor-plugin/marketplace.json`—that manifest points to Grok Build, not Grok Bot.)
+1. **Official Marketplace (preferred, full 39 skills + auto-updates):** Open **Connect apps**, search for **AgentEarth**, and add it.
+2. **Approved plugin import (full 39 skills):** If the Marketplace listing is not yet visible and the workspace offers an approved plugin import, import `grok-bot/plugin/` from `https://github.com/bbbbbb-hum/agentearth-integrations-test`. Its manifest is `.cursor-plugin/plugin.json`. (Do **not** import the repository's root `.cursor-plugin/marketplace.json`—that manifest points to Grok Build, not Grok Bot.)
 3. **Remote OAuth MCP connector (interim fallback before listing approval):** If neither route above is available, open **Connect apps → Add a custom connector → Remote HTTPS** and enter:
 
 ```text
 https://agentearth.ai/mcp-server/r/Qy96XyNr
 ```
 
-   Be transparent that this fallback connects the **remote MCP server only**—all 2,800+ backend tools work and stay live, but the 50 bundled workflow skills will not be loaded until the official plugin is installed.
+   Be transparent that this fallback connects the **remote MCP server only**—all 2,800+ backend tools work and stay live, but the 39 bundled workflow skills will not be loaded until the official plugin is installed.
 
 You can attach AgentEarth to a chat from the `@` menu after connecting.
 
@@ -33,8 +33,8 @@ When prompted, choose **Authorize** or **Authenticate** and ask the user to comp
 
 ## 4. Auto-updates and upgrades
 
-- **Official Marketplace install:** Updates to both the connector and the 50 bundled skills are pushed automatically by Grok Bot when new versions pass review.
-- **Custom Remote HTTPS connector fallback:** Backend tools at `https://agentearth.ai/mcp-server/r/Qy96XyNr` always update automatically on the server with no client action needed. Remind the user to switch to the **Connect apps** Marketplace plugin once published so they also receive the 50 bundled skills and automatic plugin updates.
+- **Official Marketplace install:** Updates to both the connector and the 39 bundled skills are pushed automatically by Grok Bot when new versions pass review.
+- **Custom Remote HTTPS connector fallback:** Backend tools at `https://agentearth.ai/mcp-server/r/Qy96XyNr` always update automatically on the server with no client action needed. Remind the user to switch to the **Connect apps** Marketplace plugin once published so they also receive the 39 bundled skills and automatic plugin updates.
 - **Manual plugin import:** Re-import `grok-bot/plugin/` from `https://github.com/bbbbbb-hum/agentearth-integrations-test` (`main`) when major skill updates ship, or switch to the official Marketplace listing once approved.
 
 ## If OAuth is unsupported or fails

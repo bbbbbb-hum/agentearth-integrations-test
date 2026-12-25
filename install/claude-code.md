@@ -2,13 +2,13 @@
 
 Respond in the user's language.
 
-Install the native AgentEarth plugin for Claude Code (`agentearth@agentearth`) from the official GitHub repository `https://github.com/bbbbbb-hum/agentearth-integrations-test`. It bundles 50 AgentEarth skills (1 general skill and 49 specialist skills) and 1 remote MCP connection to `https://agentearth.ai/mcp-server/r/42YC9EKC` using Claude Code's own OAuth flow.
+Install the native AgentEarth plugin for Claude Code (`agentearth@agentearth`) from the official GitHub repository `https://github.com/bbbbbb-hum/agentearth-integrations-test`. It bundles 39 AgentEarth skills (1 general skill and 38 specialist skills) and 1 remote MCP connection to `https://agentearth.ai/mcp-server/r/42YC9EKC` using Claude Code's own OAuth flow.
 
 ## 1. Pre-flight check
 
 Inspect configured marketplaces and plugins first with `claude plugin marketplace list` and `claude plugin list --json`.
 
-- If `agentearth@agentearth` is already installed and enabled from the GitHub source `bbbbbb-hum/agentearth-integrations-test` with all 50 skills, check auto-update settings and go straight to **Connect and sign in**.
+- If `agentearth@agentearth` is already installed and enabled from the GitHub source `bbbbbb-hum/agentearth-integrations-test` with all 39 skills, check auto-update settings and go straight to **Connect and sign in**.
 - If an earlier copy was registered from a **local directory**, ask the user before switching it to the GitHub remote marketplace so future updates work automatically. Keep existing OAuth authorizations intact.
 - Never downgrade a newer version. Stop and explain if the plugin source differs, the existing plugin was disabled, local edits are present, or another server conflicts.
 - Follow normal approval prompts throughout. Never remove an existing connection or disable another plugin. Do not submit authentication forms on the user's behalf. If the CLI lacks plugin support, stop and report that limitation.
@@ -24,7 +24,7 @@ claude plugin list --json
 claude plugin details agentearth@agentearth
 ```
 
-Confirm that `agentearth@agentearth` is enabled with all 50 skills and the `agentearth` MCP server (`https://agentearth.ai/mcp-server/r/42YC9EKC`). Run `/reload-plugins` or open a new session to load the skills.
+Confirm that `agentearth@agentearth` is enabled with all 39 skills and the `agentearth` MCP server (`https://agentearth.ai/mcp-server/r/42YC9EKC`). Run `/reload-plugins` or open a new session to load the skills.
 
 ## 3. Connect and sign in
 
