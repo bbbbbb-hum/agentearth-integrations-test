@@ -6,11 +6,11 @@ Install the native AgentEarth plugin for Codex (`agentearth@agentearth`) from th
 
 ## 1. Pre-flight check
 
-Inspect the configured marketplace, plugin, and MCP servers first with `codex plugin marketplace list --json` and `codex plugin list --json`.
+Inspect the current Codex profile with `codex plugin marketplace list --json`, `codex plugin list --json` and `codex mcp list`.
 
 - If `agentearth@agentearth` is already installed and enabled from the GitHub remote marketplace (`https://github.com/bbbbbb-hum/agentearth-integrations-test`, ref `main`) with all 39 skills, skip installation and go straight to **Connect and sign in**.
 - If an earlier copy was registered from a **local directory**, ask the user before switching it to the GitHub remote marketplace so future updates work automatically. Keep existing OAuth authorizations intact.
-- Never downgrade a newer version. Stop and explain if the plugin source differs, the existing plugin was disabled, local edits are present, or another server conflicts.
+- Never downgrade a newer version. Stop and explain if the existing plugin comes from a different source, was disabled, or has local edits. A pre-existing standalone `agentearth` MCP server or app connector with a different URL does **not** by itself block installing the plugin. Keep it untouched and proceed with Step 2 unless Codex itself reports an installation conflict.
 - Follow normal approval prompts throughout. Never remove an existing connection or disable another plugin. Do not submit authentication forms on the user's behalf.
 
 ## 2. Install from the remote GitHub marketplace
@@ -29,31 +29,17 @@ Confirm that `agentearth@agentearth` is installed and enabled, that `codex/plugi
 
 ## 3. Connect and sign in
 
-If the expected AgentEarth server is already authorized, skip ahead to verification.
+Keep any pre-existing standalone AgentEarth MCP server or app connector and its authorization completely untouched. Never rename it, remove it, or ask the user to switch profiles.
 
-Check `codex mcp list` and use the server name Codex reports for AgentEarth. For the default name, run:
+Sign in and verify **only** when the plugin's own server (`https://agentearth.ai/mcp-server/r/Vfx8YH83`) can be uniquely identified.
 
-```sh
-codex mcp login agentearth
-```
-
-Ask the user to finish OAuth sign-in in their own browser. Only approve connections to `https://agentearth.ai/mcp-server/r/Vfx8YH83`. Keep login details and the OAuth callback in the browser—do not paste credentials or callback URLs into chat.
-
-## 4. Auto-updates and upgrades
-
-Because the marketplace tracks the `main` branch of `https://github.com/bbbbbb-hum/agentearth-integrations-test` (not a pinned tag or local folder), Codex automatically checks this Git marketplace for updates on startup.
-
-- Remind the user that remote Git tracking is enabled and server-side tools at `https://agentearth.ai/mcp-server/r/Vfx8YH83` are always live.
-- If they ever want to pull the latest plugin release immediately, run:
-
-```sh
-codex plugin marketplace upgrade agentearth
-codex plugin add agentearth@agentearth
-```
-
-Open a new session after an upgrade so updated skills reload.
+- If the plugin's own `GetAccountOverview` tool is clearly available in this session, call it once to verify and skip sign-in on success. Do not count a pre-existing connector's result as verification of this plugin.
+- If sign-in is required and `codex mcp list` unambiguously identifies the plugin's server name, run `codex mcp login <server-name>`. Use `codex mcp login agentearth` only when that name resolves unambiguously to the plugin server. Ask the user to finish OAuth in their browser and approve connections only to `https://agentearth.ai/mcp-server/r/Vfx8YH83`. Keep credentials and callbacks out of chat.
+- If a pre-existing standalone `agentearth` server prevents uniquely identifying the plugin's own server, do **not** run `codex mcp login` on the ambiguous name or use the existing connection to claim verification. Reply plainly in the user's language that the plugin and its 39 skills are installed and enabled, their existing connection was kept untouched, and the plugin's own connection has not been verified yet. Suggest checking the newly installed AgentEarth plugin in Codex's Plugins / MCP UI to connect it if a separate entry is shown.
 
 ## If OAuth is unsupported or fails
+
+Offer an API key only if native OAuth is confirmed unsupported or has failed. Adding a standalone API-key MCP is a separate fallback and does not verify the native plugin’s OAuth connection.
 
 Report the exact OAuth limitation or error first (for example, an older client without native OAuth, a headless environment without a browser, or a rejected redirect URI) without leaking tokens or credentials.
 
@@ -68,10 +54,56 @@ Then offer API-key fallback as an option:
 
 ## Verify the connection and onboard the user
 
-After the user confirms that authorization (or API-key fallback) is complete, make **one** free read-only check by calling `GetAccountOverview` to verify the connection and inspect the account balance. Do not call any billable tool automatically, and do not loop on retries if it fails—report the error clearly and stop.
+Check this AgentEarth plugin or connection before asking the user to sign in again.
 
-Then reply concisely in the user's language (not as an installation log):
+- **Tool available.** Call its own `GetAccountOverview` once (free, read-only), respecting normal approval. Reuse a successful check from this setup. On success, skip sign-in. If authentication is required, show only the relevant sign-in step, then verify once after login. For other errors, explain what failed and stop. Never loop or run a billable tool automatically.
+- **Action still needed.** If the user needs to reload, finish browser sign-in or approve a tool call, say what is done and give only the next action. Wait before claiming success.
+- **Installed and signed in, but the tool has not loaded.** Say that verification is still pending in this chat. Offer the three examples from part 3 below so the user can try one. Suggest a new chat only if the tool is still unavailable after that. Never start an internal `app-server`, export schemas, write custom JSON-RPC scripts or read local logs or databases to force a check.
 
-1. **Lead with value** in one line: e.g., that AgentEarth is now connected and ready to discover and run 2,800+ external tools. Mention the credit balance or free starter credits **only** if `GetAccountOverview` actually returned them—never guess or invent a balance.
-2. **Suggest 2–3 tailored tasks** based on the current conversation, open workspace/project, and any user memory available to you (with at least one tied directly to what the user is working on right now). Keep every suggested query strictly on public data—never include private code, credentials, or personal details in external queries.
-3. **Keep mechanics minimal**: only if the user still needs to perform an action (such as opening a new session or restarting the app to load skills), add a single short line after the task suggestions.
+After a successful check, reply in the user's language with a **compact product card (about one screen)**. Skip version numbers, skill counts, internal tool lists, unrelated connector warnings and update commands.
+
+Include these 3 concise parts:
+
+1. **One-line positioning (plus real balance if available):**
+   Explain in plain language what AgentEarth is and what problem it solves—one account connects **2,800+ live data sources and AI model tools**, so there is no need to sign up for or configure separate API keys; just call what you need on demand. Include the credit balance or free starter credits **only** if `GetAccountOverview` actually returned them—never guess or invent a balance (omit it if unavailable).
+
+2. **3–4 line capability snapshot (tailored by language):**
+   - **For Chinese users** (lead with standout China-ecosystem capabilities):
+     - **国内电商与直播带货**：拼多多/淘宝/天猫/京东/1688 搜货比价与近 180 天历史价、抖音直播带货榜与直播间销量复盘
+     - **社媒热点与内容洞察**：小红书爆款笔记、抖音热榜与评论、公众号文章、B 站/微博/知乎
+     - **AI 生图、视频与声音**：Midjourney、Nano Banana、FLUX、可灵、Veo、即梦 Seedance、ElevenLabs 等一站直调
+     - **商业工商与金融研究**：企查查/天眼查工商与招投标、A 股/港美股行情与财报、学术论文与专利
+   - **For English users** (lead with global & cross-border capabilities):
+     - **Global & Cross-Border E-Commerce**: TikTok Shop/Kalodata rankings & livestream sales, Amazon product/review research, 1688 factory sourcing, Meta/TikTok ad creatives
+     - **Social & Web Intelligence**: YouTube, TikTok, X, Reddit, Instagram, live web/news search, clean URL extraction
+     - **AI Media Studio**: Midjourney, Nano Banana, FLUX, Kling, Veo, Seedance, ElevenLabs for image, video, voice & 3D
+     - **Finance, Code & Research**: global stocks/ETFs, SEC filings, CoinGecko crypto data, GitHub, academic papers & patents
+
+3. **3 copy-ready example prompts (all starting with 「用 ae …」 / “Use ae to …”):**
+   - **First example — prioritize the user's own context:** Look at the current conversation, open workspace/project, and any available user memory. If AgentEarth can directly help with what the user is working on right now, craft the first example specifically for that task (strictly on public data/capabilities—never put private code, credentials, or personal data in external queries). If there is no clear context, pick a third example from the featured pool below.
+   - **Remaining 2 examples (or all 3 if no context) — pick from the featured pool (concrete and distinctive, never generic):**
+     - **Chinese featured pool** (include standout capabilities such as Pinduoduo price comparison / price history and Douyin livestream commerce data):
+       - `用 ae 查一下拼多多、淘宝和京东上“降噪蓝牙耳机”的热门款价格和近 180 天历史价格走势。`
+       - `用 ae 查一下近期抖音护肤品类的热门带货直播间，整理几场代表场次的销量、销售额和主推商品。`
+       - `用 ae 在 1688 找三家便携咖啡机源头工厂，对比起订量、批发价和发往广东的参考运费。`
+       - `用 ae 查一下小红书最近一周露营装备的高赞笔记，总结大家最常推荐的单品和避坑点。`
+       - `用 ae 生成一张极简风新品宣传海报（雨夜咖啡馆主题，适合做公众号封面）。`
+     - **English featured pool:**
+       - `Use ae to check TikTok Shop's top-selling home gadgets over the past 30 days with sales trends and links.`
+       - `Use ae to review recent TikTok Shop or Douyin livestream commerce rankings and highlight top-selling SKUs.`
+       - `Use ae to find three verified 1688 suppliers for magnetic phone stands and compare MOQs and wholesale prices.`
+       - `Use ae to generate a studio-lit product hero image for a minimalist ceramic pour-over coffee dripper.`
+   - Only after successful verification, end with a short reminder that the user can call tools directly in this conversation using **「用 ae …」** (English: **“Use ae to …”**), with no need to remember specific tool names.
+
+## 4. Optional updates after verification
+
+Because the marketplace tracks the `main` branch of `https://github.com/bbbbbb-hum/agentearth-integrations-test` (not a pinned tag or local folder), Codex automatically checks this Git marketplace for updates on startup.
+
+Only if the user asks for an immediate upgrade, run the following.
+
+```sh
+codex plugin marketplace upgrade agentearth
+codex plugin add agentearth@agentearth
+```
+
+Open a new session after an upgrade so updated skills reload.

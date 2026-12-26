@@ -1,26 +1,33 @@
 # AgentEarth for Antigravity
 
-The all-in-one toolkit. Access 2,800+ tools for AI image and video generation, e-commerce analytics, social media research, financial data, and web search. One sign-in, no API keys required.
+The all-in-one toolkit. Access **2,800+ live data sources and AI model tools** with one sign-in—no separate API keys required.
 
-Respond in the user's language. Check the current profile for an existing installation and MCP connection. Keep an enabled copy and any existing authorization. If a marketplace, server name or modified copy conflicts, stop and explain the conflict. Ask before changing an existing installation. Respect permission prompts.
+## What's Included
 
-For a fresh installation, clone [the official AgentEarth repository](https://github.com/bbbbbb-hum/agentearth-integrations-test) into a new persistent directory owned by the user. Review the plugin files and the HTTPS connection to `agentearth.ai`. Use only the requested client. Run commands from the repository root.
+This plugin bundles **39 AgentEarth skills** (1 general skill and 38 specialist skills) and **1 remote OAuth MCP connection**:
 
-Use the Antigravity CLI. Check `agy plugin list` first. For a new installation run these commands from the checkout root.
+- **Global & Cross-Border E-Commerce:** TikTok Shop/Kalodata rankings & livestream sales, Amazon product/review research, 1688 factory sourcing, and Meta/TikTok ad creatives.
+- **Social & Web Intelligence:** YouTube, TikTok, X, Reddit, Instagram, live web/news search, and clean URL extraction.
+- **AI Media Studio:** Midjourney, Nano Banana, FLUX, Kling, Veo, Seedance, and ElevenLabs for image, video, voice, and 3D generation.
+- **Finance, Code & Research:** Global stocks/ETFs, SEC filings, CoinGecko crypto data, GitHub repositories, academic papers, and patents.
 
-```sh
-agy plugin validate --strict ./antigravity/plugin
-agy plugin install ./antigravity/plugin
-agy plugin list
-```
+## Getting Started
 
-Open `/plugin`, expand AgentEarth under **Installed**, and select **Sign in**. In the app, use **Plugins → Installed → Authenticate**. If the browser reports an invalid redirect URI, report the authorization failure and leave the installation intact.
+1. **Sign in:** Open **Plugins → Installed → AgentEarth** and select **Authenticate** to finish signing in in your browser (in the CLI, run `/plugin` → **Installed → agentearth → Sign in**).
+2. **Start asking:** In any conversation, start your request with **"Use ae to ..."** (Chinese: **「用 ae …」**)—no need to remember specific tool names.
 
-Verify the plugin is enabled, check that the general `agentearth` skill and the specialist skills are visible, and check the server's connection status separately. If no server is visible, report it. Let the user complete OAuth in their browser. Never request keys, codes or callback URLs in chat. Do not spend credits to verify installation.
+## Example Prompts
 
-AgentEarth uses prepaid top-up and free credits. Some tools cost zero credits. Paid executions consume credits. AgentEarth receives queries and inputs. A selected provider may receive the inputs needed for its task.
+- `Use ae to check my current credit balance.`
+- `Use ae to check TikTok Shop's top-selling home gadgets over the past 30 days with sales trends and links.`
+- `Use ae to find three verified 1688 suppliers for magnetic phone stands and compare MOQs and wholesale prices.`
+- `Use ae to generate a studio-lit product hero image for a minimalist ceramic pour-over coffee dripper.`
 
-## Try it after sign-in
+## Credits, Privacy & Support
 
-- Use AE to show my current credit balance.
-- Ask AgentEarth to compare the latest releases of two GitHub projects.
+Includes 39 skills and 1 remote OAuth MCP server. AgentEarth supports free starter credits and pay-as-you-go prepaid credits—some read-only tools cost 0 credits, while paid executions consume credits. Your OAuth session is managed natively by Antigravity, and requests send only the inputs needed for the selected tool.
+
+- [AgentEarth](https://agentearth.ai)
+- [Terms of Service](https://agentearth.ai/en/terms.html)
+- [Privacy Policy](https://agentearth.ai/en/privacy.html)
+- [Help and Support](https://agentearth.ai/en/support.html)
